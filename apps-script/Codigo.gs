@@ -5,7 +5,6 @@
 const ABA = 'Confirmações';
 const PRESENCA = { sim: 'Vai', nao: 'Não vai' };
 const VAN = { sim: 'Quer van', nao: 'Não quer' };
-const CHINELOS = ['33/34', '35/36', '37/38', '39/40'];
 
 function doPost(e) {
   const trava = LockService.getScriptLock();
@@ -15,7 +14,7 @@ function doPost(e) {
     const nome = String(d.nome || '').trim().replace(/\s+/g, ' ').slice(0, 120);
     const presenca = PRESENCA[d.presenca];
     if (nome.length < 5 || !presenca) return resposta({ ok: false, erro: 'dados inválidos' });
-    const chinelo = CHINELOS.indexOf(d.chinelo) >= 0 ? d.chinelo : '';
+    const chinelo = /^\d{2}\/\d{2}$/.test(d.chinelo || '') ? d.chinelo : '';
     const van = VAN[d.van] || '';
     const aba = SpreadsheetApp.getActive().getSheetByName(ABA);
     const linha = aba.getLastRow() + 1;
